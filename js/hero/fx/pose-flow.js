@@ -187,6 +187,8 @@ export function createPoseFlow(canvas, frames, flowSpec) {
   }
 
   return {
+    /* True once the canvas can draw (WebGL set up, or the 2D dissolve fallback). */
+    get isReady() { return ready || failed; },
     render,
     wake() {
       if (!ready && !failed && !this.pending) {

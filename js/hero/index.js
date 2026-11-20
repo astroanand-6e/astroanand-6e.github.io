@@ -3,7 +3,7 @@
    global or ScrollTrigger, so the same buildScene() runs in a HyperFrames composition.
    GSAP 3.13 and ScrollTrigger load as classic scripts from jsDelivr (see index.html). */
 import {
-  GL_MAX_DPR, GL_SCALE_DESKTOP, GL_SCALE_MOBILE, MOBILE_QUERY, SCENES, SCRUB_SECONDS, SEED_CROWS,
+  GL_MAX_DPR, GL_MAX_DPR_MOBILE, GL_SCALE_DESKTOP, GL_SCALE_MOBILE, MOBILE_QUERY, SCENES, SCRUB_SECONDS, SEED_CROWS,
   VH_PER_SECOND_DESKTOP, VH_PER_SECOND_MOBILE, WAKE_MARGIN_S,
 } from './config.js';
 import { hydrateImages } from './placeholders.js';
@@ -30,7 +30,7 @@ function sceneOptions() {
   const isMobile = window.matchMedia(MOBILE_QUERY).matches;
   return {
     glScale: isMobile ? GL_SCALE_MOBILE : GL_SCALE_DESKTOP,
-    maxDpr: GL_MAX_DPR,
+    maxDpr: isMobile ? GL_MAX_DPR_MOBILE : GL_MAX_DPR,
     crowCount: isMobile ? CROWS_MOBILE : CROWS_DESKTOP,
     seed: SEED_CROWS,
   };

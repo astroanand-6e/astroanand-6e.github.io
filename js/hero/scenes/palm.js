@@ -138,6 +138,9 @@ export function buildScene(tl, el, opts = DEFAULT_OPTS) {
   const cam = qs(el, '.hx-cam');
   const standImg = qs(el, '.hx-pose-stand');
   const palmImg = qs(el, '.hx-pose-palm');
+  /* The palm <img> is the loading fallback below; its old wipe mask (css/hero.css, nothing animates it now) would hide it. */
+  palmImg.style.maskImage = 'none';
+  palmImg.style.webkitMaskImage = 'none';
   const beatEl = qs(el, '.hx-beat');
   setAnchor(fig, 'palm', PALM_X_PCT, PALM_Y_PCT);
   setAnchor(fig, 'eye', EYE_X_PCT, EYE_Y_PCT);
@@ -172,9 +175,13 @@ export function buildScene(tl, el, opts = DEFAULT_OPTS) {
     crown.renderCrown(phase(t, CROWN), phase(t, GLOW, easeOut));
   });
   /* The canvas draws every pose once the raise starts; the stand <img> covers p = 0. */
+  /* Until the flow textures load (slow on phones, or after a fast scroll), the canvas is blank: show the nearest
+     real drawing instead of an empty frame. Once it is ready the canvas draws the same art on top. */
   track(tl, RAISE.at, RAISE.for, (p) => {
     pose.render(p);
-    standImg.style.opacity = p > 0 ? '0' : '1';
+    const isDrawn = pose.isReady;
+    standImg.style.opacity = p <= 0 || (!isDrawn && p < 0.5) ? '1' : '0';
+    palmImg.style.opacity = !isDrawn && p >= 0.5 ? '1' : '0';
   }, 'none');
 
   beat(tl, beatEl, 4.2, 8.5); /* gone before the camera pans up to the crown */

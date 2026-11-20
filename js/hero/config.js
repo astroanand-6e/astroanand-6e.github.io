@@ -51,10 +51,13 @@ export const PUSH_PALM = 1.45;
 /* How far ahead of a scene (seconds of timeline) its WebGL context is created and kept. */
 export const WAKE_MARGIN_S = 2;
 
-/* Render scale for full-screen shader canvases. */
+/* Render scale for full-screen shader canvases: backing pixels = CSS pixels x min(devicePixelRatio, max DPR) x scale.
+   Phones were 0.5 x 1.5 = 0.75 per CSS pixel, a quarter of native on each axis of a 3x screen, so the effects
+   looked smeared; they now get 0.8 x 2 = 1.6 (about 1 megapixel on a 390x844 phone). Desktop is unchanged. */
 export const GL_SCALE_DESKTOP = 0.7;
-export const GL_SCALE_MOBILE = 0.5;
+export const GL_SCALE_MOBILE = 0.8;
 export const GL_MAX_DPR = 1.5;
+export const GL_MAX_DPR_MOBILE = 2;
 
 /* Seeds for the deterministic effects. */
 export const SEED_CROWS = 0x1d3a;

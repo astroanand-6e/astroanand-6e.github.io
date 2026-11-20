@@ -111,6 +111,7 @@ export function startStage({ canvas, theme = 'paper' }) {
   let hoverPart = null;
   let rafId = 0;
   let lastNow = 0;
+  let wasPinned = true; /* the governor only judges frames the stage draws */
   let isDisposed = false;
 
   function applyChapter(chapter) {
@@ -261,9 +262,10 @@ export function startStage({ canvas, theme = 'paper' }) {
     const rawMs = now - lastNow;
     lastNow = now;
     const dt = Math.min(rawMs / 1000, MAX_DT);
-    governor.track(rawMs);
     state.time += dt;
-    if (HERO_PINNED.test(document.documentElement.className)) return;
+    if (HERO_PINNED.test(document.documentElement.className)) { wasPinned = true; return; }
+    if (wasPinned) { wasPinned = false; governor.rest(); }
+    governor.track(rawMs);
 
     const turn = gamepad.poll(dt);
     if (turn) setYawTarget(yaw.target + turn * GAMEPAD_TURN_SPEED * dt);
