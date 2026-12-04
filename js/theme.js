@@ -93,10 +93,25 @@ export function toggleTheme() {
   setTheme(root.dataset.theme === THEMES.INK ? THEMES.PAPER : THEMES.INK);
 }
 
+/* While a view transition runs, Chrome hit-tests every click to <html>, so a second click on the switch
+   mid-reveal never reaches the button. Catch those clicks by position instead. */
+function onClickDuringReveal(event) {
+  if (!themeTransition || event.target !== root) return;
+  const toggle = document.getElementById('theme-toggle');
+  const box = toggle && toggle.getBoundingClientRect();
+  if (!box) return;
+  const inside = event.clientX >= box.left && event.clientX <= box.right
+    && event.clientY >= box.top && event.clientY <= box.bottom;
+  if (inside) toggleTheme();
+}
+
 export function initTheme() {
   applyTheme(resolveTheme(), { persist: false, notify: false });
   const toggle = document.getElementById('theme-toggle');
-  if (toggle) toggle.addEventListener('click', toggleTheme);
+  if (toggle) {
+    toggle.addEventListener('click', toggleTheme);
+    document.addEventListener('click', onClickDuringReveal);
+  }
   darkQuery.addEventListener('change', () => {
     if (!readSavedTheme()) applyTheme(resolveTheme(), { persist: false, notify: true });
   });

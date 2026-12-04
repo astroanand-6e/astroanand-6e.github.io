@@ -218,6 +218,10 @@ html[data-theme="paper"] .hx-beat-line {
    letters off his dark sweater instead. Same specificity as the paper rule above, so it wins by order. */
 .hx-eyes .hx-beat { text-shadow: none; }
 html .hx-eyes .hx-beat-line { color: #0a0a0a; text-shadow: 0 0 1px rgba(255, 90, 70, 0.9), 0 0 12px rgba(255, 60, 40, 0.85), 0 0 32px rgba(255, 40, 20, 0.6); }
+/* Night theme: the sky behind this caption goes from near-black to bright red as you scroll, and black
+   letters vanish on the dark half. Paper-white with a dark halo reads on both. */
+html[data-theme="ink"] .hx-eyes .hx-beat-line { color: #f4f4f2; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.75), 0 0 2px rgba(0, 0, 0, 0.6); }
+html[data-theme="ink"] .hx-eyes .hx-beat-kicker { color: #f4f4f2; text-shadow: 0 0 8px rgba(0, 0, 0, 0.8); }
 html .hx-eyes .hx-beat-kicker { color: #0a0a0a; font-weight: 600; }
 .hx-live .hx-beat { opacity: 0; }
 .hx-beat-kicker { margin: 0; color: var(--sakura-text); font-size: var(--fs-12); letter-spacing: 0.2em; text-transform: uppercase; }
