@@ -33,5 +33,5 @@ Every number below comes from the linked project page, which cites its source (t
 - Email: anandthakkar041@gmail.com
 - [Résumé (PDF)](https://anand-thakkar.vercel.app/Anand_Resume.pdf)
 - [GitHub](https://github.com/astroanand-6e)
-- [LinkedIn](https://www.linkedin.com/in/anand-thakkar)
+- [LinkedIn](https://www.linkedin.com/in/anand-thakkkar)
 - [Hugging Face](https://huggingface.co/astroanand)

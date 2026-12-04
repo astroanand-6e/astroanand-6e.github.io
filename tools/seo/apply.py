@@ -18,7 +18,7 @@ SITE = 'https://anand-thakkar.vercel.app'
 PERSON_ID = f'{SITE}/#person'
 WEBSITE_ID = f'{SITE}/#website'
 PERSON_REF = {'@type': 'Person', '@id': PERSON_ID, 'name': 'Anand Thakkar', 'url': f'{SITE}/'}
-SAME_AS = ['https://github.com/astroanand-6e', 'https://huggingface.co/astroanand', 'https://www.linkedin.com/in/anand-thakkar']
+SAME_AS = ['https://github.com/astroanand-6e', 'https://huggingface.co/astroanand', 'https://www.linkedin.com/in/anand-thakkkar']
 
 PERSON = {
     '@type': 'Person', '@id': PERSON_ID, 'name': 'Anand Thakkar', 'givenName': 'Anand', 'familyName': 'Thakkar',
