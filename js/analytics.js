@@ -41,11 +41,66 @@ function linkLabel(link) {
   return null;
 }
 
+/* Which project a click belongs to: the card's title on the home page, or the project page's slug. */
+function projectOf(link) {
+  const card = link.closest('.work-card');
+  const title = card?.querySelector('h3')?.textContent;
+  if (title) return title.split(':')[0].trim().slice(0, 40);
+  const page = location.pathname.match(/^\/projects\/([^/]+)/);
+  return page ? page[1] : null;
+}
+
 function onClick(event) {
   const link = event.target.closest && event.target.closest('a[href]');
   if (!link) return;
+  const project = projectOf(link);
+  if (project) {
+    const kind = link.host && link.host !== location.host ? link.host.replace(/^www\./, '') : 'case study';
+    track('Project', { project, link: kind });
+    return;
+  }
   const label = linkLabel(link);
   if (label) track('Link', { label });
+}
+
+/* How far down each page visitors get: one event per page per 25% step. */
+const SCROLL_STEPS = Object.freeze([25, 50, 75, 100]);
+
+function watchScrollDepth() {
+  const sent = new Set();
+  const check = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (max <= 0) return;
+    const pct = (scrollY / max) * 100;
+    SCROLL_STEPS.forEach((step) => {
+      if (pct + 1 < step || sent.has(step)) return;
+      sent.add(step);
+      track('Scroll', { depth: `${step}%`, page: location.pathname });
+    });
+    if (sent.size === SCROLL_STEPS.length) removeEventListener('scroll', onScroll);
+  };
+  let queued = false;
+  const onScroll = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; check(); });
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+}
+
+/* Optional Microsoft Clarity (free heatmaps and anonymised session replays). Paste the project id from
+   clarity.microsoft.com to turn it on; empty means off. */
+const CLARITY_ID = '';
+
+function loadClarity() {
+  if (!CLARITY_ID) return;
+  window.clarity = window.clarity || function queue(...args) {
+    (window.clarity.q = window.clarity.q || []).push(args);
+  };
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = `https://www.clarity.ms/tag/${CLARITY_ID}`;
+  document.head.append(script);
 }
 
 function watchChapters() {
@@ -69,6 +124,8 @@ function init() {
   window.addEventListener('break', () => track('Break it'));
   window.addEventListener('theme', (event) => track('Theme', { to: String(event.detail?.theme ?? event.detail ?? '') }));
   if ('IntersectionObserver' in window) watchChapters();
+  watchScrollDepth();
+  loadClarity();
 }
 
 init();
