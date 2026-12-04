@@ -1,6 +1,6 @@
 """Write the SEO block into every page's <head>: canonical URL, Open Graph and Twitter tags pointing at
 the page's preview card (assets/og/<slug>.jpg, tools/og/render.py), and JSON-LD structured data that ties
-every page to one Person entity (https://anandthakkar.vercel.app/#person).
+every page to one Person entity (https://anand-thakkar.vercel.app/#person).
 
 Run from the repo root after changing a page's title or description, or adding a page:
     python3 tools/seo/apply.py
@@ -14,7 +14,7 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-SITE = 'https://anandthakkar.vercel.app'
+SITE = 'https://anand-thakkar.vercel.app'
 PERSON_ID = f'{SITE}/#person'
 WEBSITE_ID = f'{SITE}/#website'
 PERSON_REF = {'@type': 'Person', '@id': PERSON_ID, 'name': 'Anand Thakkar', 'url': f'{SITE}/'}

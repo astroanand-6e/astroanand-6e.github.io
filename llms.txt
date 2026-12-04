@@ -6,18 +6,18 @@ Every number below comes from the linked project page, which cites its source (t
 
 ## Work
 
-- [CALM: Conformer Audio-Language Model](https://anandthakkar.vercel.app/projects/calm): fuses Gemma 4's frozen audio Conformer (305M parameters) with its frozen text encoder through cross-attention, training about 4M parameters. 83.9% test accuracy on 16-genre FMA-Medium, 9.1 points above the best baseline, CLAP (Microsoft). Graduate course project (CS 5100), trained on Northeastern's Explorer HPC cluster.
-- [Astro: local-first code-switch dictation](https://anandthakkar.vercel.app/projects/astro): Hinglish and Gujlish dictation for macOS that never leaves the machine, built on a fork of Handy. A 4-bit Gemma 4 E4B (4.8 GB) runs on device; 5 local ASR backends were compared on 76 of 631 recorded clips, where Gemma led on policy purity (0.974) at 333 ms median latency.
-- [CoronarySAM2: interactive coronary artery segmentation](https://anandthakkar.vercel.app/projects/coronarysam2): SAM2 fine-tuned with two parameter-efficient methods, 0.83 Dice in the repository's evaluation, with a live demo on Hugging Face Spaces.
-- [Failure-aware clinical decision support](https://anandthakkar.vercel.app/projects/cdss): team project (CS 5130). A mortality model on MIMIC-IV v3.1 wrapped in Proposer, Skeptic and Safety Harness agents: AUROC 0.871, Brier 0.019, 7.1% of cases handed to a clinician.
-- [ResFormer: atrial fibrillation detection from ECG](https://anandthakkar.vercel.app/projects/resformer): first-author paper presented at ICIOT'25 (April 2025). A ResNet plus Transformer encoder on PhysioNet 2017: 93.25% accuracy and 0.95 AUROC.
-- [VentureViz](https://anandthakkar.vercel.app/projects/ventureviz): a D3.js network of AI startups and their investors, animated month by month.
-- [This website](https://anandthakkar.vercel.app/projects/portfolio): a scroll film on one GSAP timeline with WebGL shaders, built with Claude Code and checked in a browser at every step.
+- [CALM: Conformer Audio-Language Model](https://anand-thakkar.vercel.app/projects/calm): fuses Gemma 4's frozen audio Conformer (305M parameters) with its frozen text encoder through cross-attention, training about 4M parameters. 83.9% test accuracy on 16-genre FMA-Medium, 9.1 points above the best baseline, CLAP (Microsoft). Graduate course project (CS 5100), trained on Northeastern's Explorer HPC cluster.
+- [Astro: local-first code-switch dictation](https://anand-thakkar.vercel.app/projects/astro): Hinglish and Gujlish dictation for macOS that never leaves the machine, built on a fork of Handy. A 4-bit Gemma 4 E4B (4.8 GB) runs on device; 5 local ASR backends were compared on 76 of 631 recorded clips, where Gemma led on policy purity (0.974) at 333 ms median latency.
+- [CoronarySAM2: interactive coronary artery segmentation](https://anand-thakkar.vercel.app/projects/coronarysam2): SAM2 fine-tuned with two parameter-efficient methods, 0.83 Dice in the repository's evaluation, with a live demo on Hugging Face Spaces.
+- [Failure-aware clinical decision support](https://anand-thakkar.vercel.app/projects/cdss): team project (CS 5130). A mortality model on MIMIC-IV v3.1 wrapped in Proposer, Skeptic and Safety Harness agents: AUROC 0.871, Brier 0.019, 7.1% of cases handed to a clinician.
+- [ResFormer: atrial fibrillation detection from ECG](https://anand-thakkar.vercel.app/projects/resformer): first-author paper presented at ICIOT'25 (April 2025). A ResNet plus Transformer encoder on PhysioNet 2017: 93.25% accuracy and 0.95 AUROC.
+- [VentureViz](https://anand-thakkar.vercel.app/projects/ventureviz): a D3.js network of AI startups and their investors, animated month by month.
+- [This website](https://anand-thakkar.vercel.app/projects/portfolio): a scroll film on one GSAP timeline with WebGL shaders, built with Claude Code and checked in a browser at every step.
 - [Redline: any PDF as a speed-reading video](https://huggingface.co/spaces/astroanand/redline): RSVP reading, one word at a time with a red fixation letter pinned in place. Cleans papers (headers, citations, references), ramps between two speeds (for example 300 to 900 wpm), and renders the 15-page Attention Is All You Need paper (4.7k words) as a 12.5-minute video at 300 to 600 wpm in about 20 seconds on a laptop. The demo runs entirely in the browser (pdf.js, canvas, WebCodecs H.264), so the PDF never leaves your machine; a Python CLI shares the same engine. Code at https://github.com/astroanand-6e/redline.
 
 ## Papers
 
-- [Paper implementations](https://anandthakkar.vercel.app/papers): papers rebuilt from their equations, starting with beta-VAE in PyTorch on MNIST.
+- [Paper implementations](https://anand-thakkar.vercel.app/papers): papers rebuilt from their equations, starting with beta-VAE in PyTorch on MNIST.
 
 ## Experience
 
@@ -31,7 +31,7 @@ Every number below comes from the linked project page, which cites its source (t
 ## Contact
 
 - Email: anandthakkar041@gmail.com
-- [Résumé (PDF)](https://anandthakkar.vercel.app/Anand_Resume.pdf)
+- [Résumé (PDF)](https://anand-thakkar.vercel.app/Anand_Resume.pdf)
 - [GitHub](https://github.com/astroanand-6e)
 - [LinkedIn](https://www.linkedin.com/in/anand-thakkar)
 - [Hugging Face](https://huggingface.co/astroanand)
