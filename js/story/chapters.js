@@ -5,7 +5,7 @@ export const CHAPTERS = Object.freeze([
   { id: 'vision', index: 2, num: '02', label: 'Vision' },
   { id: 'care', index: 3, num: '03', label: 'Care' },
   { id: 'decks', index: 4, num: '04', label: 'Decks' },
-  { id: 'calm', index: 5, num: '05', label: 'CALM' },
+  { id: 'calm', index: 5, num: '05', label: 'CAMU' },
   { id: 'voice', index: 6, num: '06', label: 'Voice' },
   { id: 'now', index: 7, num: '07', label: 'Now' },
   { id: 'index', index: 8, num: '', label: 'Index' },

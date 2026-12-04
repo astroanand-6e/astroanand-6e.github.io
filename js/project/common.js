@@ -9,7 +9,7 @@ const TEXT_INPUT_SELECTOR = 'input, textarea, select, [contenteditable="true"]';
 
 /** Work-grid order. Each page's pager walks this list. */
 export const PROJECTS = Object.freeze([
-  { slug: 'calm', title: 'CALM', href: '/projects/calm' },
+  { slug: 'calm', title: 'CAMU', href: '/projects/calm' },
   { slug: 'astro', title: 'Astro', href: '/projects/astro' },
   { slug: 'coronarysam2', title: 'CoronarySAM2', href: '/projects/coronarysam2' },
   { slug: 'cdss', title: 'Failure-aware CDSS', href: '/projects/cdss' },

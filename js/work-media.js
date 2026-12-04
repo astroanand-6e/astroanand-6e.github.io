@@ -8,7 +8,7 @@ const NS = 'http://www.w3.org/2000/svg';
 
 /* CALM results, FMA-Medium (16 genres), fine-tuned accuracy, from the Music_genre_classification README. */
 const CALM_RESULTS = Object.freeze([
-  ['CALM', 83.9],
+  ['CAMU', 83.9],
   ['CLAP (Microsoft)', 74.78],
   ['CLAP (LAION)', 73.32],
   ['MERT-330M', 73.26],

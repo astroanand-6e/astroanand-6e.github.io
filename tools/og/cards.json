@@ -2,7 +2,7 @@
   { "slug": "home", "kicker": "AI engineer · Boston", "title": "Anand Thakkar", "line": "I build interactive interfaces, then break them to see how they work.", "path": "anand-thakkar.vercel.app" },
   { "slug": "papers", "kicker": "Paper implementations", "title": "From the equations to running code", "line": "Papers rebuilt from scratch, with what the code keeps and what it changes.", "path": "anand-thakkar.vercel.app/papers" },
   { "slug": "blog", "kicker": "Notes", "title": "Blog", "line": "Notes on local models, tools and what I am building.", "path": "anand-thakkar.vercel.app/blog" },
-  { "slug": "calm", "kicker": "Research · audio-language model", "title": "CALM", "line": "83.9% on 16-genre FMA-Medium, training about 4M parameters.", "path": "anand-thakkar.vercel.app/projects/calm" },
+  { "slug": "calm", "kicker": "Research · audio-language model", "title": "CAMU", "line": "83.9% on 16-genre FMA-Medium, training about 4M parameters.", "path": "anand-thakkar.vercel.app/projects/calm" },
   { "slug": "astro", "kicker": "App · on-device dictation", "title": "Astro", "line": "Hinglish and Gujlish dictation that never leaves the Mac.", "path": "anand-thakkar.vercel.app/projects/astro" },
   { "slug": "coronarysam2", "kicker": "Medical imaging · live demo", "title": "CoronarySAM2", "line": "Click an artery, get a mask. SAM2 fine-tuned to 0.83 Dice.", "path": "anand-thakkar.vercel.app/projects/coronarysam2" },
   { "slug": "cdss", "kicker": "Team project · clinical AI", "title": "Failure-aware decision support", "line": "Proposer, Skeptic and Safety Harness agents that know when to hand off.", "path": "anand-thakkar.vercel.app/projects/cdss" },
